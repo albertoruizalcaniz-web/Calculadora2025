@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<!-- Anti-cache básico -->
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0" />
+<meta http-equiv="Pragma" content="no-cache" />
+<meta http-equiv="Expires" content="0" />
+
+<title>Calculadora definitiva — UGT LIDL (2026)</title>
+<meta name="theme-color" content="#c8102e" />
+
+<!-- Oculta toda la página hasta validar la contraseña -->
+<style>html{display:none}</style>
+<script>
+// ===== PASSWORD PROMPT INMEDIATO (compatibilidad total) =====
+(function(){
+  var PASS = "UGTLIDL25";
+  var ok = false;
+  for (var i=0; i<3; i++){
+    var p = window.prompt("Acceso restringido\n\nIntroduce la contraseña:");
+    if (p === null) break; // canceló
+    if (p === PASS){ ok = true; break; }
+    alert("Contraseña incorrecta. Inténtalo de nuevo.");
+  }
+  if(!ok){
+    document.write("<!DOCTYPE html><html><head><meta charset='utf-8'><meta name='viewport' content='width=device-width, initial-scale=1'><title>Acceso denegado</title></head><body style='background:#0b0d12;color:#f6f7fb;font-family:system-ui,Segoe UI,Roboto;display:grid;place-items:center;height:100vh;margin:0'><div style='text-align:center'><h2 style='margin:0 0 8px 0'>Acceso denegado</h2><p>Contacto UGT LIDL para solicitar acceso.</p></div></body></html>");
+    throw new Error("Acceso denegado");
+  }else{
+    document.documentElement.style.display = "block";
+  }
+})();
+</script>
+
+<style>
+  :root{
+    --ugt-rojo:#c8102e; --ugt-rojo-2:#e11d3f; --ugt-rojo-dark:#8f0c20;
+    --bg:#07080c; --panel:#0f1117; --ink:#f6f7fb; --muted:#aab2c1;
+    --ok:#22c55e; --warn:#f59e0b; --alert:#ef4444; --ring: rgba(200,16,46,.40);
+    --glass: rgba(255,255,255,.04);
+    --border: rgba(255,255,255,.10);
+    --cardBorder: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.04));
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; color:var(--ink);
+    background:
+      radial-gradient(1400px 820px at -10% -20%, rgba(200,16,46,.28), transparent 60%),
+      radial-gradient(1000px 600px at 120% 0%, rgba(200,16,46,.18), transparent 60%),
+      var(--bg);
+    font-family:-apple-system,system-ui,Segoe UI,Roboto,Inter,Arial;
+  }
+  .shell{max-width:1120px;margin:0 auto;padding:20px}
+  .hero{position:relative; overflow:hidden; border-radius:24px; padding:28px 22px; margin-bottom:22px;
+    background:conic-gradient(from 210deg at 20% 10%, var(--ugt-rojo) 0deg, var(--ugt-rojo-2) 140deg, var(--ugt-rojo-dark) 300deg);
+    box-shadow:0 24px 70px rgba(200,16,46,.35);}
+  .hero::after{content:""; position:absolute; inset:-20% -10% auto -10%; height:180px;
+    background:radial-gradient(ellipse at 50% 50%, rgba(255,255,255,.28), transparent 55%); filter:blur(26px);}
+  .hero h1{margin:0; line-height:1.03; text-shadow:0 2px 10px rgba(0,0,0,.35); font-size:36px; font-weight:1000; letter-spacing:.2px}
+  .hero .sub{margin-top:6px; font-size:14px; opacity:.96}
+  .ribbon{position:absolute; right:-36px; top:18px; transform:rotate(18deg);
+    background:#0b0d12; color:#fff; font-weight:900; letter-spacing:.5px;
+    padding:8px 20px; border-radius:12px; box-shadow:0 0 0 2px rgba(255,255,255,.06), 0 12px 36px rgba(0,0,0,.45);}
+  .grid{display:grid; gap:18px}
+  @media(min-width:980px){.grid-2{grid-template-columns:1.1fr .9fr}}
+  .card{position:relative; border-radius:18px; padding:18px; background:var(--glass);
+    border:1px solid var(--border); box-shadow:inset 0 0 0 1px rgba(255,255,255,.02), 0 14px 38px rgba(0,0,0,.35); backdrop-filter: blur(8px);}
+  .card::before{content:""; position:absolute; inset:0; border-radius:18px; padding:1px;
+    background:var(--cardBorder); -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude; pointer-events:none;}
+  label{display:block; font-size:12px; color:var(--muted); margin-bottom:6px}
+  input, select{width:100%; padding:12px 14px; border-radius:12px; background:#0a0c12; border:1px solid rgba(255,255,255,.12);
+    color:var(--ink); font-size:16px; outline:none;}
+  input:focus, select:focus{box-shadow:0 0 0 6px var(--ring); border-color:#ff5c7a}
+  .twocol{display:grid; gap:12px}
+  @media(min-width:640px){.twocol{grid-template-columns:1fr 1fr}}
+  .btn{border:0; border-radius:12px; padding:14px 16px; font-weight:900; font-size:16px; color:#fff; cursor:pointer;
+    background:linear-gradient(135deg,#ff2e4f,var(--ugt-rojo-dark)); box-shadow:0 16px 36px rgba(200,16,46,.40);
+    width:100%; transition:transform .06s ease, filter .12s; margin-top:6px;}
+  .btn:hover{filter:brightness(1.05)}
+  .btn:active{transform:translateY(1px) scale(.995)}
+  .btn.secondary{background:#0a0c12; color:#fff; border:1px solid rgba(255,255,255,.16); box-shadow:none}
+  .btn-row{display:grid; gap:10px; grid-template-columns:1fr 1fr; margin-top:8px}
+  .kpi{display:flex; align-items:center; justify-content:space-between; padding:12px 0; border-bottom:1px dashed rgba(255,255,255,.12)}
+  .kpi:last-child{border-bottom:0}
+  .kpi .label{color:var(--muted); font-size:13px}
+  .kpi .value{font-weight:1000; font-size:24px}
+  .ok{color:var(--ok)} .warn{color:var(--warn)} .alert{color:var(--alert)}
+  .pill{display:inline-flex; align-items:center; gap:8px; padding:6px 10px; background:#0b0d12; border:1px solid rgba(255,255,255,.12);
+        border-radius:999px; font-size:12px; color:var(--muted)}
+  .small{font-size:12px; color:var(--muted)}
+  .details{display:none; margin-top:10px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.09); border-radius:12px; padding:12px}
+  .details.open{display:block}
+  .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size:12px}
+  .gate{margin-top:10px; padding:10px 12px; border-radius:12px; background:rgba(239,68,68,.10); border:1px solid rgba(239,68,68,.35);
+        color:#fecaca; display:none;} .gate.show{display:block}
+  .legend{margin-top:18px; padding:16px; border-radius:16px; background:rgba(255,255,255,.035); border:1px solid rgba(255,255,255,.12);}
+  .legend h3{margin:0 0 8px 0; font-size:16px}
+  .legend .grid-legend{display:grid; gap:8px}
+  @media(min-width:680px){ .legend .grid-legend{grid-template-columns:1fr 1fr} }
+  .legend .tile{background:#0a0c12; border:1px solid rgba(255,255,255,.10); border-radius:12px; padding:10px 12px; font-size:13px}
+  .version{margin-top:10px; font-size:12px; color:#9ca3af; text-align:right}
+</style>
+</head>
+<body>
+  <div class="shell">
+    <div class="hero">
+      <div class="ribbon">2026 · TRAMOS</div>
+      <h1>Calculadora definitiva<br><span style="font-size:22px;font-weight:800;">UGT LIDL — Cálculo final de subida de tramo</span></h1>
+      <div class="sub">Cómputo 50/50/50/50/25 · Umbral acumulativo estricto &gt; 55,25 / 165,75 / 276,50 / 387,25 · Tope 35 h</div>
+    </div>
+
+    <div class="grid grid-2">
+      <!-- Entrada -->
+      <section class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <div class="pill">Umbral base por tramo: <strong style="color:#fff">&gt; 55,25 h/año</strong></div>
+          <div class="small">Tramos: 25 · 27,5 · 30 · 32,5 · 35</div>
+        </div>
+
+        <label for="contrato">Tramo actual (25 | 27,5 | 30 | 32,5 | 35)</label>
+        <input id="contrato" placeholder="30" inputmode="decimal" />
+
+        <div class="twocol" style="margin-top:10px">
+          <div><label for="vol">Horas compl. <b>voluntarias</b> (año)</label><input id="vol" placeholder="0" inputmode="decimal"/></div>
+          <div><label for="pac">Horas compl. <b>pactadas</b> (año)</label><input id="pac" placeholder="0" inputmode="decimal"/></div>
+          <div><label for="liq">Horas <b>liquidadas</b> (año)</label><input id="liq" placeholder="0" inputmode="decimal"/></div>
+          <div><label for="supJA">Horas <b>suplementarias</b> 1 Ene – 31 Ago</label><input id="supJA" placeholder="0" inputmode="decimal"/></div>
+          <div><label for="supSN">Horas <b>suplementarias</b> 1 Sep – 30 Nov</label><input id="supSN" placeholder="0" inputmode="decimal"/></div>
+          <div>
+            <label for="norma80">¿Cumple la norma de más del 80% de las jornadas trabajadas?</label>
+            <select id="norma80">
+              <option value="SI" selected>SI</option>
+              <option value="NO">NO</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn" id="btnCalc">Calcular definitivo</button>
+          <button class="btn secondary" id="btnReset">Limpiar</button>
+        </div>
+
+        <div class="toggle" style="display:flex; align-items:center; gap:10px; margin-top:10px">
+          <label>
+            <input type="checkbox" id="chkDetail" />
+            <div class="switch" style="width:44px; height:26px; background:#0a0c12; border:1px solid rgba(255,255,255,.18); border-radius:999px; position:relative; cursor:pointer;">
+              <div class="knob" style="height:20px; width:20px; background:#fff; border-radius:50%; position:absolute; top:50%; left:4px; transform:translateY(-50%); transition:left .12s ease;"></div>
+            </div>
+          </label>
+          <span class="small">Ver desglose</span>
+        </div>
+
+        <div id="details" class="details">
+          <div class="mono" id="formula"></div>
+        </div>
+
+        <div id="gate" class="gate"></div>
+      </section>
+
+      <!-- Salida -->
+      <section class="card">
+        <div class="kpi"><div class="label">Total horas introducidas (brutas)</div><div class="value" id="k_total">0</div></div>
+        <div class="kpi"><div class="label">Horas computables (50/50/50/50/25)</div><div class="value" id="k_cons">0</div></div>
+        <div class="kpi"><div class="label">Tramos que sube</div><div class="value ok" id="k_tramos">0</div></div>
+        <div class="kpi"><div class="label">Nuevo tramo proyectado</div><div class="value" id="k_new">—</div></div>
+        <div class="kpi"><div class="label">Faltan (horas <u>reales</u>) para siguiente tramo</div><div class="value warn" id="k_fal">—</div></div>
+        <div class="small">Si la norma &gt;80% es NO, la subida queda bloqueada aunque el cómputo permita subir.</div>
+      </section>
+    </div>
+
+    <!-- Leyenda fija -->
+    <section class="legend card">
+      <h3>📘 Leyenda — Umbral acumulativo por <u>tramos</u> (criterio 2026)</h3>
+      <div class="grid-legend">
+        <div class="tile"><b>1 tramo:</b> superar <b>&gt; 55,25 h</b> computables.</div>
+        <div class="tile"><b>2 tramos:</b> 1 tramo entero (110,5 h) + 50% del siguiente ⇒ <b>&gt; 165,75 h</b>.</div>
+        <div class="tile"><b>3 tramos:</b> 2 tramos enteros (221 h) + 50% del tercero ⇒ <b>&gt; 276,50 h</b>.</div>
+        <div class="tile"><b>4 tramos:</b> 3 tramos enteros (331,5 h) + 50% del cuarto ⇒ <b>&gt; 387,25 h</b>.</div>
+      </div>
+      <div style="margin-top:10px" class="small">
+        Cómputo: 50% de (voluntarias, pactadas, liquidadas, suplementarias Ene–Ago) + 25% de suplementarias Sep–Nov.  
+        Norma &gt;80% de jornadas: si marcas NO, bloquea la subida aunque el cálculo sea positivo.
+      </div>
+      <div class="version">versión: <b>v20251022-Prompt</b></div>
+    </section>
+  </div>
+
+<script>
+/* ====== LÓGICA CALCULADORA (2026) ====== */
+var EPS = 1e-9;
+var UMBRAL_BASE = 55.25;       // 1er salto
+var UMBRAL_EXTRA = 110.5;      // + por cada salto adicional
+var TRAMOS = [25, 27.5, 30, 32.5, 35];
+
+var $ = function(id){ return document.getElementById(id); };
+var fmt = function(x){ return (Math.round(x*100)/100).toString().replace('.',','); };
+
+function num(v){ if(v==null) return 0; v=(''+v).replace(',','.'); var n=parseFloat(v); return isNaN(n)?0:n; }
+function clampTramo(n){ var best=TRAMOS[0],d=Math.abs(n-best); for(var i=0;i<TRAMOS.length;i++){var t=TRAMOS[i],di=Math.abs(n-t); if(di<d){best=t; d=di;}} return best; }
+function setClass(el, cls){ if(!el) return; el.classList.remove('ok','warn','alert'); el.classList.add(cls); }
+function requiredFor(k){ return k<=0 ? 0 : (UMBRAL_BASE + (k-1)*UMBRAL_EXTRA); }
+
+function compute(){
+  var tramoActual = clampTramo(num($('contrato').value));
+  $('contrato').value = (''+tramoActual).replace('.',',');
+
+  var vol=num($('vol').value), pac=num($('pac').value), liq=num($('liq').value), supJA=num($('supJA').value), supSN=num($('supSN').value);
+  var norma80ok = $('norma80').value === 'SI';
+
+  var totalBruto = vol + pac + liq + supJA + supSN;
+
+  // 50/50/50/50/25
+  var cVol=0.5*vol, cPac=0.5*pac, cLiq=0.5*liq, cSupJA=0.5*supJA, cSupSN=0.25*supSN;
+  var computables = cVol + cPac + cLiq + cSupJA + cSupSN;
+
+  // Umbral acumulativo (estricto)
+  var idxActual = TRAMOS.indexOf(tramoActual);
+  var maxSubidasPosibles = (TRAMOS.length - 1) - idxActual;
+
+  var subeRaw=0;
+  for(var k=1;k<=maxSubidasPosibles;k++){
+    var req=requiredFor(k);
+    if( (computables - req) > EPS ){ subeRaw=k; } else { break; }
+  }
+  var nuevoTramoRaw = TRAMOS[idxActual + subeRaw];
+
+  // Déficit hasta el siguiente salto (computables -> reales x2)
+  var faltanComp=0, faltanReal=0;
+  if(subeRaw < maxSubidasPosibles){
+    var reqNext = requiredFor(subeRaw + 1);
+    var diff = (reqNext + EPS) - computables;
+    faltanComp = diff > 0 ? diff : 0;
+    faltanReal = faltanComp * 2;
+  }
+
+  // Gate 80%
+  var sube=subeRaw, nuevoTramo=nuevoTramoRaw;
+  var gateEl=$('gate'), kTramosEl=$('k_tramos');
+  if(!norma80ok){
+    if(subeRaw>0){
+      gateEl.innerHTML = "⚠️ <b>Norma 80%</b>: Marcado <b>NO</b>. El cálculo sería <b>positivo</b> (subiría <b>"+subeRaw+"</b> tramo(s) hasta <b>"+fmt(nuevoTramoRaw)+" h/sem</b>),<br>pero <u>no sube</u> por no cumplir las jornadas (&gt;80%).";
+    } else {
+      gateEl.innerHTML = "⚠️ <b>Norma 80%</b>: Marcado <b>NO</b>. Además, el cálculo no alcanza el umbral para subir de tramo.";
+    }
+    gateEl.classList.add('show'); sube=0; nuevoTramo=tramoActual; setClass(kTramosEl,'alert');
+  } else {
+    gateEl.classList.remove('show'); setClass(kTramosEl, sube>0?'ok':'warn');
+  }
+
+  // KPIs
+  $('k_total').textContent=fmt(totalBruto);
+  $('k_cons').textContent=fmt(computables);
+  $('k_tramos').textContent=String(sube);
+  $('k_new').textContent=fmt(nuevoTramo)+' h/sem';
+  $('k_fal').textContent=(!norma80ok)?'—':( (subeRaw<maxSubidasPosibles)?(fmt(faltanReal)+' h'):'0');
+
+  // Detalle
+  var detalle=[
+    "Computables = 50%·(vol "+fmt(vol)+" + pac "+fmt(pac)+" + liq "+fmt(liq)+" + sup Ene–Ago "+fmt(supJA)+") + 25%·(sup Sep–Nov "+fmt(supSN)+") = "+fmt(computables)+" h",
+    "Umbrales acumulativos (estrictos): 1º "+fmt(requiredFor(1))+" · 2º "+fmt(requiredFor(2))+" · 3º "+fmt(requiredFor(3))+" · 4º "+fmt(requiredFor(4))+" h",
+    "Cálculo bruto: subiría "+subeRaw+" tramo(s) → "+fmt(nuevoTramoRaw)+" h/sem",
+    (subeRaw<maxSubidasPosibles?"Déficit computable: "+fmt(faltanComp)+" h  →  Déficit REAL (x2): "+fmt(faltanReal)+" h":"Sin siguiente salto disponible o en tramo tope")
+  ].join("\n");
+  $('formula').textContent=detalle;
+}
+
+function reset(){
+  ['contrato','vol','pac','liq','supJA','supSN'].forEach(function(id){$(id).value='';});
+  $('norma80').value='SI';
+  $('k_total').textContent='0'; $('k_cons').textContent='0'; $('k_tramos').textContent='0'; $('k_new').textContent='—'; $('k_fal').textContent='—';
+  $('formula').textContent=''; $('gate').classList.remove('show'); setClass($('k_tramos'),'ok');
+}
+
+// Eventos
+document.getElementById('btnCalc').addEventListener('click', function(e){ e.preventDefault(); compute(); });
+document.getElementById('btnReset').addEventListener('click', function(e){ e.preventDefault(); reset(); });
+document.getElementById('chkDetail').addEventListener('change', function(e){
+  var box=document.getElementById('details'); var knob=this.nextElementSibling.querySelector('.knob');
+  if(e.target.checked){ box.classList.add('open'); knob.style.left='20px'; } else { box.classList.remove('open'); knob.style.left='4px'; }
+});
+</script>
+</body>
+</html>
